@@ -1,3 +1,4 @@
+-- NÃO RODAR. Histórico: em 23/11/2026 a SEFA-PR não autorizou o uso do Menor Preço (ver sem_menor_preco.sql).
 -- Menor Preço: volta automática quando a fonte normalizar, cobrindo as 76 cidades do app, sem duplicar postos da ANP.
 -- Desde 19/11/2026 o Menor Preço devolve dados alterados para consultas automáticas; a coleta (mp_coleta) foi pausada.
 -- Este arquivo NÃO contorna nada: uma verificação por dia (mp_sentinela) faz 1 consulta comum, com o mesmo

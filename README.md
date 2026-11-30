@@ -1,7 +1,8 @@
-# AbasteceR — Toledo-PR (protótipo)
+# AbasteceR (antigo Combustível Barato)
 
-App web que mostra no mapa os postos de Toledo-PR com o preço atual de gasolina, etanol e diesel,
-para achar o posto mais barato e mais perto e traçar a rota.
+App web (e app Android na Google Play, em teste fechado) que mostra no mapa os postos de 77 cidades do Paraná, com os
+preços de gasolina, etanol e diesel, para achar o posto mais barato e mais perto e traçar a rota.
+Material da loja e pedido de produção: pasta `play-store/`.
 
 ## Site publicado
 
@@ -26,7 +27,7 @@ Comandos (no terminal, dentro desta pasta):
 | Comando | O que faz |
 |---|---|
 | `npm start` | Liga o servidor (o mesmo que o `iniciar.bat`) |
-| `npm run coletar` | Faz uma coleta de preços agora |
+| `npm run coletar` | Histórico: coletor do Menor Preço, desligado |
 | `npm run teste` | Roda os testes automáticos |
 
 ## O que o app faz
@@ -45,7 +46,7 @@ Comandos (no terminal, dentro desta pasta):
 | **ANP** | Ligada. Pesquisa semanal de preços (dados abertos), coletada no Supabase. |
 | Menor Preço (Nota Paraná) | **Desligada** em 23/11/2026 (SEFA-PR não autoriza). |
 | Motoristas | Ligada. Formulário na tela do posto (limite de 20 envios por hora). |
-| Painel do posto | Prevista (fonte `posto` já existe no banco). |
+| Posto | Ligada. Área do posto (no site) e Conector AbasteceR (`conector/`, falta piloto com posto real). |
 
 
 ## Estrutura
@@ -54,8 +55,8 @@ Comandos (no terminal, dentro desta pasta):
 config.js                 cidade piloto, fontes ligadas/desligadas, intervalos
 src/server.js             servidor e API (/api/postos, /api/postos/:id, /api/precos, /api/status)
 src/db.js                 banco SQLite (tabelas postos, precos, fontes_status)
-src/coletor.js            coleta agendada (a cada hora)
-src/adapters/menorPreco.js  leitura do Menor Preço (isolado, com "liga/desliga")
+src/coletor.js            histórico: coletor local do Menor Preço (desligado)
+src/adapters/menorPreco.js  histórico: leitura do Menor Preço (não usar)
 src/adapters/manual.js    preços informados por motoristas/postos + validação da chave NFC-e
 public/                   telas (mapa com Leaflet + OpenStreetMap)
 dados/combustivel.db      banco de dados (criado automaticamente)
@@ -65,7 +66,8 @@ Os postos vêm do cadastro de revendedores da ANP (dados abertos).
 
 ## Próximos passos
 
-- Publicar na internet (com `https`) para usar no celular.
-- Pedido formal à Sefa-PR / Celepar (LAI ou parceria) para acesso autorizado aos dados.
-- Leitura do QR Code da NFC-e pela câmera; painel do dono do posto; alertas de preço.
-- Agrupar pinos muito próximos no mapa; expandir para outras cidades (basta mudar `config.js`).
+- Pedir o acesso à produção na Google Play (`play-store/pedido-de-producao.md`).
+- Piloto do Conector AbasteceR com um posto real.
+- O pedido de acesso aos dados do Menor Preço foi indeferido em 23/11/2026; em 26/11 foi enviada uma proposta de
+  cooperação à SEFA-PR. Nada muda sem autorização expressa deles.
+- Leitura do QR Code da NFC-e pela câmera; agrupar pinos muito próximos no mapa.

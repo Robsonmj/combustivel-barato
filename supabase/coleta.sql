@@ -1,3 +1,4 @@
+-- NÃO RODAR. Histórico: em 23/11/2026 a SEFA-PR não autorizou o uso do Menor Preço (ver sem_menor_preco.sql).
 -- Coleta automática do Menor Preço DENTRO do Supabase (servidor em São Paulo), sem depender do PC.
 -- Como funciona: o pg_cron chama mp_passo() a cada minuto. Cada chamada faz no máximo UMA consulta
 -- ao Menor Preço (pausa de ~1 min entre consultas) e um ciclo completo roda de hora em hora.

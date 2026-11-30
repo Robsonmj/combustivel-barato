@@ -6,3 +6,6 @@ documentos/
 android/
 android-chave/
 play-store/arquivos/
+
+# Documentos internos (repositorio publico)
+play-store/pedido-de-producao.md

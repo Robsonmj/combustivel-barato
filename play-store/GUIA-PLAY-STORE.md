@@ -1,6 +1,7 @@
 # AbasteceR (antigo Combustível Barato) na Google Play: passo a passo
 
-Tudo o que dá para fazer sem você já está pronto. O que falta são as etapas que só o dono da conta pode fazer: pagar, verificar a identidade e clicar em "Publicar".
+**Atualizado em 30/11/2026.** A conta já existe e a versão 1.0.5 (6) está no teste fechado. O próximo passo é o pedido de
+produção: use o `pedido-de-producao.md`. Os passos 1 a 3 abaixo ficam como registro do que já foi feito.
 
 ## O que já está pronto
 
@@ -10,7 +11,7 @@ Tudo o que dá para fazer sem você já está pronto. O que falta são as etapas
 | App para instalar direto no seu celular e testar | `play-store/arquivos/combustivel-barato.apk` |
 | Chave de assinatura e senha (**guarde cópia num pendrive**) | `android-chave/` (não vai para o GitHub) |
 | Verificação site ↔ app (o app abre em tela cheia, sem barra de endereço) | https://robsonmj.github.io/.well-known/assetlinks.json |
-| 5 capturas de tela 1080×1920 e gráfico de destaque 1024×500 | `play-store/imagens/` |
+| 5 capturas de tela 1080×1920 (refeitas em 30/11) e gráfico de destaque 1024×500 | `play-store/imagens/` |
 | Ícone 512×512 | `public/icone-512.png` |
 | Política de privacidade | https://robsonmj.github.io/combustivel-barato/privacidade.html |
 | Página de exclusão de conta | https://robsonmj.github.io/combustivel-barato/excluir-conta.html |
@@ -68,7 +69,7 @@ Fica no menu **Política → Conteúdo do app**. Respostas prontas:
 | Política de privacidade | https://robsonmj.github.io/combustivel-barato/privacidade.html |
 | Detalhes do login (antigo "Acesso ao app") | **Não**, nenhuma parte é restrita. No app da Play o link "Área do posto" não aparece; os donos de posto usam a área pelo site, no navegador. |
 | Anúncios | **Sim, o app contém anúncios** (faixa de patrocinadores e postos patrocinados) |
-| Classificação de conteúdo | Categoria "Todos os outros tipos de app". Responda **Não** a tudo: violência, sexo, linguagem, drogas, apostas, compras digitais, interação entre usuários e compartilhamento de localização com outros usuários. Resultado esperado: **Livre (L)** |
+| Classificação de conteúdo | Categoria "Todos os outros tipos de app". **Compras digitais: Sim** (assinatura Premium). **Não** para violência, sexo, linguagem, drogas, apostas, interação entre usuários (só preços, sem mensagens) e compartilhamento de localização com outros usuários. Resultado esperado: **Livre (L)** |
 | Público-alvo | **18 anos ou mais**, para evitar as regras de apps para crianças |
 | App de notícias | Não |
 | Apps governamentais | **Não** é app do governo (o app já diz que é independente) |
@@ -78,51 +79,17 @@ Fica no menu **Política → Conteúdo do app**. Respostas prontas:
 
 ### Segurança dos dados (Data safety)
 
-- **O app coleta ou compartilha dados?** **Não**. No app da Play não há login nem formulário; a localização é usada só no aparelho para calcular distâncias e não é enviada a nenhum servidor.
+- **O app coleta ou compartilha dados?** **Sim** (o app envia o preço que o motorista informa e, na assinatura, o código da compra). A resposta antiga, "Não", não vale mais.
 - **Os dados são criptografados em trânsito?** Sim.
-- O cadastro dos donos de posto acontece só no site, fora do app. Se um dia a "Área do posto" voltar ao app, refaça esta seção declarando e-mail, nome e telefone (só de donos de posto) e a URL https://robsonmj.github.io/combustivel-barato/excluir-conta.html.
+- A resposta item por item está em `pedido-de-producao.md`, seção "Formulários do Play Console".
+- O cadastro dos donos de posto é feito no site. O app da Play esconde o link "Área do posto" no rodapé, mas ainda dá para chegar nele por Privacidade → Excluir conta. Se o app passar a oferecer o cadastro, declare e-mail, nome e telefone e a URL https://robsonmj.github.io/combustivel-barato/excluir-conta.html.
 
 ## Passo 6: página da loja (Presença na loja → Página principal)
 
-**Nome do app** (até 30 caracteres):
-```
-AbasteceR (antigo Combustível Barato)
-```
-
-**Descrição breve** (até 80 caracteres; esta tem 76):
-```
-Posto mais barato em Toledo, Cascavel, Foz do Iguaçu, Guarapuava e Marechal.
-```
-
-**Descrição completa:**
-```
-Encontre o combustível mais barato perto de você.
-
-O AbasteceR (antigo Combustível Barato) mostra no mapa o preço da gasolina, etanol, diesel S10 e diesel S500 nos postos de cinco cidades do Paraná, com os preços mais recentes de cada posto:
-
-• Toledo
-• Cascavel
-• Foz do Iguaçu
-• Guarapuava
-• Marechal Cândido Rondon
-
-Os distritos e postos de beira de estrada em volta de cada cidade também aparecem. Se o GPS estiver ligado, o app abre direto na sua cidade. Para ver outra, é só tocar no nome da cidade no topo.
-
-• Mapa com o preço de cada posto
-• Lista ordenada por mais barato, mais perto ou custo-benefício (preço + distância até lá)
-• Etanol ou gasolina? O app calcula a regra dos 70% para o seu carro flex
-• Rota até o posto pelo Google Maps ou Waze, com um toque
-• Sem cadastro e sem login para motoristas
-• Sua localização é usada só no seu celular, para calcular distâncias
-
-De onde vêm os preços
-Os preços vêm das informações públicas do Nota Paraná / Menor Preço (valores registrados nas notas fiscais eletrônicas de venda) e dos próprios postos parceiros, que aparecem com o selo "Confirmado pelo posto". O horário mostrado é o da última venda registrada. Confira sempre o preço na bomba.
-
-É dono de posto?
-Pelo site do AbasteceR (antigo Combustível Barato), na "Área do posto", você atualiza os preços do seu posto gratuitamente e ganha o selo de preço confirmado. Também é possível anunciar com destaque no app.
-
-O AbasteceR (antigo Combustível Barato) é um app independente, sem vínculo com o Governo do Paraná, a Secretaria da Fazenda ou o programa Nota Paraná.
-```
+Textos atuais (nome, descrição breve e descrição completa): **`textos_77.json`** (campos `titulo`, `curta` e `completa`).
+Os preços vêm da pesquisa semanal da ANP, dos postos e dos motoristas. A descrição traz o link da fonte oficial da ANP
+e o aviso de app independente (a Google exige os dois quando o app mostra informação de governo).
+Não use mais nenhum texto que cite Nota Paraná ou Menor Preço como fonte (a SEFA-PR não autorizou, 23/11/2026).
 
 **Imagens:**
 - Ícone do app (512×512): `public/icone-512.png`
@@ -132,12 +99,9 @@ O AbasteceR (antigo Combustível Barato) é um app independente, sem vínculo co
 **Categoria:** Mapas e navegação. **Tags:** Postos de combustível, Economia.
 **E-mail de contato:** robsonmj@gmail.com. **Site:** https://robsonmj.github.io/combustivel-barato/
 
-## Questionário de acesso à produção (só conta pessoal), com respostas sugeridas
+## Questionário de acesso à produção (só conta pessoal)
 
-- *Como você recrutou os testadores?* "Amigos, familiares e motoristas de Toledo-PR convidados pessoalmente e pelo WhatsApp."
-- *Como foi o engajamento?* "Os testadores usaram o mapa para comparar preços antes de abastecer e testaram a rota até o posto e a troca de combustível."
-- *Que mudanças você fez com base no retorno?* Descreva o que mudou de fato. Exemplo: "Ajustamos o botão 'Perto de mim' para não cobrir a lista e deixamos mais claro de onde vêm os preços."
-- *Público do app:* "Motoristas de Toledo, Cascavel, Foz do Iguaçu, Guarapuava e Marechal Cândido Rondon (PR) que querem economizar no combustível."
+Respostas em `pedido-de-producao.md`. Preencha antes os itens marcados com [CONFIRMAR] e não envie texto que não aconteceu.
 
 ---
 
@@ -151,10 +115,10 @@ O AbasteceR (antigo Combustível Barato) é um app independente, sem vínculo co
   ```
   O primeiro número (código da versão) precisa aumentar a cada envio.
 
-## Preços: atualização automática, sem depender do seu PC
+## Preços: de onde vêm, sem depender do seu PC
 
-A coleta roda dentro do Supabase, num servidor em São Paulo, de hora em hora. Seu computador pode ficar desligado. O app lê os preços direto de lá. Se o Supabase falhar, o app mostra os últimos preços publicados no site.
-
-- **Ver se está funcionando:** no rodapé do app aparece "Última coleta há X min".
-- **Pausar a coleta:** no Supabase, em SQL Editor, rode `select cron.unschedule('mp_coleta');`.
-- **Se o Menor Preço recusar o acesso:** a coleta para sozinha até o ciclo seguinte e o rodapé avisa. A solução definitiva continua sendo a resposta da Secretaria da Fazenda (SEFA).
+- **ANP:** o Supabase baixa a pesquisa semanal (tarefa `anp_coleta`, em `supabase/anp.sql`).
+- **Postos e motoristas:** informam pela Área do posto, pelo Conector AbasteceR ou pelo próprio app.
+- **Ver se está funcionando:** no rodapé do app aparece "Pesquisa da ANP conferida há ...".
+- **Pausar a coleta da ANP:** no Supabase, em SQL Editor, rode `select cron.unschedule('anp_coleta');`.
+- **Menor Preço:** desligado em 23/11/2026. Não rodar `coleta.sql` nem `menor_preco_volta.sql`.

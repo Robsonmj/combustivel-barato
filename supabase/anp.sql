@@ -8,6 +8,8 @@
 --   3) copia os preços para a tabela "precos" com fonte = 'anp'.
 -- O app mostra preço da ANP por até 21 dias (o levantamento é semanal e sai com ~1 semana de atraso).
 -- Para desligar:  select cron.unschedule('anp_coleta');
+-- ATENÇÃO: este arquivo ainda tem a versão antiga de api_postos/api_posto, que mostrava o Menor Preço
+-- (não autorizado pela SEFA-PR). Se rodar de novo, rode logo depois o supabase/sem_menor_preco.sql.
 
 -- ---------- configuração ----------
 create or replace function anp_cfg() returns jsonb language sql immutable as $$

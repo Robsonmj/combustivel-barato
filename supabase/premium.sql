@@ -1,5 +1,6 @@
 -- Recursos premium do app: "Melhor dia para abastecer" e cupons dos postos parceiros.
--- Pode rodar de novo sem problema (tudo usa "if not exists" / "or replace").
+-- Pode rodar de novo (tudo usa "if not exists" / "or replace"), MAS a api_tendencia daqui é a antiga, sem o
+-- filtro do Menor Preço (não autorizado pela SEFA-PR): rode logo depois o supabase/sem_menor_preco.sql.
 
 -- ---------- melhor dia para abastecer ----------
 -- Para cada dia, o preço médio das notas da cidade. Cada dia é comparado com a média da semana em volta
