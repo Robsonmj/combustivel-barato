@@ -15,16 +15,20 @@
   </header>
   <main class="conteudo">
     <h2>Política de privacidade</h2>
-    <p><em>Versão de 20 de novembro de 2026, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</em></p>
+    <p><em>Versão de 30 de novembro de 2026, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</em></p>
 
     <h3>1. Quem é o responsável</h3>
     <p>Robson Magalhães Jorge é o controlador dos dados pessoais tratados no AbasteceR (antigo Combustível Barato).
       Contato: <span class="contato-email">pelo painel do posto</span>.</p>
 
     <h3>2. Motoristas (uso do mapa)</h3>
-    <p>Para usar o mapa não é preciso cadastro. <strong>Sua localização</strong> só é usada se você tocar em
-      "Perto de mim" e autorizar: ela é usada apenas no seu aparelho, para calcular distâncias, e <strong>não é enviada</strong>
-      a nós. O app guarda no seu aparelho o último combustível escolhido.</p>
+    <p>Para usar o mapa não é preciso cadastro. <strong>Sua localização</strong> só é usada se você autorizar. O app a pede
+      ao abrir, enquanto não houver uma cidade escolhida, para achar a mais próxima, e quando você toca em "Perto de mim" ou
+      ordena a lista por distância ou custo-benefício;
+      depois de autorizada, ela é acompanhada enquanto o app está aberto na tela. As coordenadas ficam no seu aparelho, que
+      calcula as distâncias, e <strong>não são enviadas</strong> a nós. Para mostrar os postos, o app pede ao nosso servidor
+      a lista da cidade escolhida (ou da cidade identificada pela localização), e as imagens do mapa são pedidas ao
+      OpenStreetMap conforme a área que aparece na tela. O app guarda no seu aparelho o último combustível e a última cidade.</p>
     <p><strong>Premium:</strong> os dados do Premium (consumo do carro, abastecimentos registrados com a quilometragem do painel, alertas e postos favoritos)
       ficam guardados <strong>só no seu aparelho</strong> e não são enviados a nós. Para conferir alertas, o app consulta os
       preços públicos da cidade. No modo viagem, o app envia ao serviço de rotas OSRM (OpenStreetMap) apenas o centro das duas
@@ -34,8 +38,9 @@
       é guardado e não identifica você pelo nome. Base legal: execução de contrato (art. 7º, V, da LGPD).</p>
 
     <p><strong>Preço informado por você:</strong> se você usar "Viu o preço na bomba? Informe aqui" (ou "O preço mudou?"), guardamos o posto, o
-      combustível, o valor e, se você preencher, a chave da NFC-e do cupom. Para evitar abusos, o endereço IP da conexão é
-      transformado num código embaralhado que muda todo dia e não permite identificar você; o IP em si não é guardado.</p>
+      combustível, o valor, a data e a hora e, se você preencher, a chave da NFC-e do cupom. Para evitar abusos, o endereço IP
+      da conexão é transformado num código embaralhado que muda todo dia, usado para limitar o número de envios; o IP em si
+      não é guardado junto com o preço. O preço informado aparece para os outros usuários e não leva seu nome.</p>
 
     <h3>3. Donos de posto (painel)</h3>
     <p>Para liberar o painel tratamos: e-mail, nome do responsável, telefone e CNPJ do posto. Finalidade: conferir que a pessoa
@@ -47,17 +52,22 @@
 
     <h3>4. Com quem os dados são compartilhados</h3>
     <p>Os dados ficam armazenados no Supabase (banco de dados em nuvem) e o site é hospedado pelo GitHub Pages; os mapas são
-      do OpenStreetMap e as rotas do modo viagem, do OSRM. A Google processa os pagamentos da assinatura. Esses serviços podem registrar dados técnicos de acesso, como o endereço IP. Não vendemos dados pessoais.</p>
+      do OpenStreetMap e as rotas do modo viagem, do OSRM; partes do programa são carregadas das redes de distribuição unpkg e
+      jsDelivr. A Google processa os pagamentos da assinatura. Os botões de rota abrem o Google Maps ou o Waze, que seguem as
+      próprias políticas. Esses serviços podem registrar dados técnicos de acesso, como o endereço IP. Não vendemos dados pessoais.</p>
 
     <h3>5. Por quanto tempo</h3>
-    <p>Os dados do painel ficam guardados enquanto o acesso estiver ativo e são excluídos a pedido, salvo obrigação legal de guarda.</p>
+    <p>Os dados do painel ficam guardados enquanto o acesso estiver ativo e são excluídos a pedido, salvo obrigação legal de guarda.
+      Os preços informados por motoristas aparecem no app por até 7 dias (e no gráfico por até 30 dias) e continuam guardados
+      no banco como histórico; você pode pedir a exclusão pelo contato acima, informando o posto, o valor e a data.</p>
 
     <h3>6. Seus direitos</h3>
     <p>Você pode pedir confirmação, acesso, correção, exclusão e informações sobre o compartilhamento dos seus dados
       (art. 18 da LGPD), pelo contato acima.</p>
 
     <h3>7. Como excluir sua conta</h3>
-    <p>Veja o passo a passo em <a href="excluir-conta.html">Excluir conta</a>. Motoristas não têm conta: basta desinstalar o app.</p>
+    <p>Veja o passo a passo em <a href="excluir-conta.html">Excluir conta</a>. Motoristas não têm conta: desinstalar o app apaga o
+      que está no aparelho.</p>
 
     <h3>8. Vínculo com o governo</h3>
     <p>O AbasteceR é um app independente. Não tem vínculo com a ANP, o Governo do Paraná, a Secretaria da Fazenda ou o

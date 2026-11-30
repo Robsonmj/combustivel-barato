@@ -89,7 +89,7 @@
     return url;
   }
 
-  // Preços atualizados direto do Supabase (coleta automática no servidor, supabase/coleta.sql).
+  // Preços direto do Supabase (ANP coletada no servidor, supabase/anp.sql; postos e motoristas).
   // Se o Supabase não responder, usa os arquivos JSON publicados como reserva.
   async function apiSupabase(url) {
     if (!window.Nuvem?.configurado) return null;
@@ -312,7 +312,7 @@
     const ol = $('#lista');
     const comPreco = lista.filter((p) => p.preco).length;
     if (!lista.length) {
-      ol.innerHTML = `<li class="vazio">Ainda não há postos de ${esc(estado.cidade.nome)}. A coleta de preços roda a cada hora; volte daqui a pouco.</li>`;
+      ol.innerHTML = `<li class="vazio">Ainda não há postos de ${esc(estado.cidade.nome)} no mapa.</li>`;
       return;
     }
     if (!comPreco) {

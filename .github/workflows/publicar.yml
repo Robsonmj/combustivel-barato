@@ -1,6 +1,6 @@
 # Publica o site no GitHub Pages a cada envio ao repositório.
-# Os preços não vêm daqui: a coleta roda no Supabase (supabase/coleta.sql) e o app lê de lá.
-# Os JSON em publicado/api ficam só como reserva, caso o Supabase não responda.
+# Os preços não vêm daqui: a ANP é coletada no Supabase (supabase/anp.sql), postos e motoristas informam pelo
+# app, e o app lê de lá. Em publicado/api fica só o config.json (lista de cidades), sem cópia de preços.
 name: Publicar site
 
 on:
