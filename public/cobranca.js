@@ -25,8 +25,10 @@
       headers: { 'Content-Type': 'application/json', apikey: A.supabaseChave },
       body: JSON.stringify({ token, produto }),
     });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok && !('ativo' in d)) throw new Error(d.erro || 'Não foi possível confirmar a compra.');
+    const d = await r.json().catch(() => null);
+    // Só uma resposta OK com "ativo" vale como conferência: erro do servidor não pode tirar o Premium de quem pagou.
+    // "Compra não existe" volta com status 200 e ativo:false.
+    if (!r.ok || typeof d?.ativo !== 'boolean') throw new Error(d?.erro || 'Não foi possível confirmar a compra.');
     return d; // { ativo, expira, produto }
   }
 
@@ -43,7 +45,10 @@
     }
   }
 
-  /** Abre a tela de pagamento da Play. Devolve { ativo, expira, produto } ou null se a pessoa desistiu. */
+  /**
+   * Abre a tela de pagamento da Play. Devolve { ativo, expira, produto } ou null se a pessoa desistiu.
+   * ativo:false = o pagamento foi feito, mas a compra ainda não foi confirmada.
+   */
   async function assinar(produto) {
     if (!(await servico())) throw new Error('A assinatura é feita pelo app da Google Play.');
     const pedido = new PaymentRequest(
@@ -57,14 +62,9 @@
       if (e.name === 'AbortError') return null;
       throw e;
     }
-    try {
-      const r = await verificar(resposta.details.purchaseToken, produto);
-      await resposta.complete(r.ativo ? 'success' : 'fail');
-      return r;
-    } catch (e) {
-      await resposta.complete('fail').catch(() => {});
-      throw e;
-    }
+    const r = await verificar(resposta.details.purchaseToken, produto).catch(() => ({ ativo: false }));
+    await resposta.complete(r.ativo ? 'success' : 'fail').catch(() => {});
+    return r;
   }
 
   /**
@@ -76,11 +76,13 @@
     if (!s) return null;
     try {
       const compras = (await s.listPurchases()).filter((c) => PRODUTOS.includes(c.itemId));
+      let falhou = false;
       for (const c of compras) {
-        const r = await verificar(c.purchaseToken, c.itemId);
-        if (r.ativo) return r;
+        // a falha em uma compra não impede de conferir as outras
+        const r = await verificar(c.purchaseToken, c.itemId).catch(() => { falhou = true; });
+        if (r?.ativo) return r;
       }
-      return { ativo: false };
+      return falhou ? null : { ativo: false };
     } catch {
       return null;
     }

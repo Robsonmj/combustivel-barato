@@ -157,7 +157,23 @@
         <button class="btn" data-assinar="premium_mensal">Mensal${p.premium_mensal ? ' · ' + p.premium_mensal : ''}</button>
       </div>
       <small>Pagamento pela Google Play. Cancele quando quiser em Play Store › Pagamentos e assinaturas.</small>
+      <button class="btn" data-restaurar>Restaurar compra</button>
       <p class="msg" id="msg-assinar" role="status"></p>`;
+    el.querySelector('[data-restaurar]').addEventListener('click', async () => {
+      const msg = $('#msg-assinar');
+      msg.className = 'msg';
+      msg.textContent = 'Conferindo na Google Play…';
+      const r = await Cobranca.restaurar();
+      if (!r?.ativo) {
+        msg.className = 'msg erro';
+        msg.textContent = r ? 'Nenhuma assinatura ativa encontrada nesta conta Google.'
+          : 'Não deu para conferir agora. Tente mais tarde.';
+        return;
+      }
+      Premium.registrarAssinatura(r);
+      aplicar();
+      desenharTela();
+    });
     el.querySelectorAll('[data-assinar]').forEach((b) => b.addEventListener('click', async () => {
       const msg = $('#msg-assinar');
       msg.className = 'msg';
@@ -165,7 +181,7 @@
       try {
         const r = await Cobranca.assinar(b.dataset.assinar);
         if (!r) { msg.textContent = ''; return; }
-        if (!r.ativo) throw new Error(r.erro || 'A compra não foi confirmada. Nada foi cobrado.');
+        if (!r.ativo) throw new Error('Pagamento recebido, confirmação pendente; toque em restaurar mais tarde.');
         Premium.registrarAssinatura(r);
         aplicar();
         desenharTela();
