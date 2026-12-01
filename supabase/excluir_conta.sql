@@ -4,11 +4,17 @@
 
 begin;
 
--- Chaves de conector que sobraram de contas já excluídas (a versão antiga da função não as apagava).
+-- Chaves de conector que sobraram de contas já excluídas (a versão antiga da função não as apagava):
+-- passam ao responsável aprovado mais antigo do posto; sem nenhum, são apagadas.
+update conector_chaves k set user_id = o.user_id
+  from (select distinct on (posto_id) posto_id, user_id from postos_dono
+         where status = 'aprovado' order by posto_id, criado_em, id) o
+ where k.posto_id = o.posto_id and not exists (select 1 from auth.users u where u.id = k.user_id);
 delete from conector_chaves k where not exists (select 1 from auth.users u where u.id = k.user_id);
 
--- Regra do banco: apagar o usuário (pelo app ou pelo painel do Supabase, num pedido por e-mail)
--- apaga junto as chaves do conector geradas em nome dele; a chave deixa de enviar preços.
+-- Regra do banco: apagar o usuário apaga junto as chaves do conector que ainda estiverem em nome dele
+-- (a chave deixa de enviar preços). A função abaixo passa antes a chave a outro responsável aprovado;
+-- apagando direto pelo painel do Supabase (pedido por e-mail), essa passagem não acontece.
 alter table conector_chaves drop constraint if exists conector_chaves_user_id_fkey;
 alter table conector_chaves add constraint conector_chaves_user_id_fkey
   foreign key (user_id) references auth.users (id) on delete cascade;
@@ -23,6 +29,11 @@ begin
                   where d.posto_id = p.posto_id and d.user_id = auth.uid() and d.status = 'aprovado')
      and not exists (select 1 from postos_dono o
                       where o.posto_id = p.posto_id and o.user_id <> auth.uid() and o.status = 'aprovado');
+  -- conector: se o posto tem outro responsável aprovado, a chave passa ao mais antigo e o conector não para
+  update conector_chaves k set user_id = o.user_id
+    from (select distinct on (posto_id) posto_id, user_id from postos_dono
+           where status = 'aprovado' and user_id <> auth.uid() order by posto_id, criado_em, id) o
+   where k.posto_id = o.posto_id and k.user_id = auth.uid();
   delete from conector_chaves where user_id = auth.uid();
   delete from precos_posto where user_id = auth.uid();
   delete from postos_dono where user_id = auth.uid();

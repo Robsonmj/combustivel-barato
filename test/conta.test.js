@@ -29,6 +29,23 @@ test('excluir conta: regra do banco, ordem e uma única definição', () => {
   assert.deepEqual(definem, ['excluir_conta.sql']);
 });
 
+test('excluir conta: chave do conector passa ao responsável aprovado mais antigo antes de apagar', () => {
+  const passagens = [...exclusao.matchAll(/update conector_chaves k\s+set user_id = o\.user_id[\s\S]*?;/g)];
+  assert.equal(passagens.length, 2, 'na limpeza das chaves antigas e na função');
+  for (const [sql] of passagens) {
+    assert.match(sql, /distinct on \(posto_id\)/);
+    assert.match(sql, /status = 'aprovado'/);
+    assert.match(sql, /order by posto_id, criado_em, id/);
+    assert.match(sql, /k\.posto_id = o\.posto_id/);
+  }
+  const [limpeza, funcao] = passagens;
+  assert.ok(limpeza.index < exclusao.indexOf('delete from conector_chaves k where not exists'), 'antes da limpeza');
+  assert.match(funcao[0], /user_id <> auth\.uid\(\)/);
+  assert.match(funcao[0], /k\.user_id = auth\.uid\(\)/);
+  const apaga = exclusao.indexOf('delete from conector_chaves where user_id = auth.uid();');
+  assert.ok(funcao.index < apaga && funcao.index < exclusao.indexOf('delete from postos_dono'), 'antes de apagar');
+});
+
 /** Roda util.js como o navegador, com o endereço de origem dado, e devolve Util.appPlay. */
 function appPlay(referrer, sessao = new Map()) {
   const contexto = {

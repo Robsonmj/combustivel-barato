@@ -76,8 +76,9 @@
     const exc = document.createElement('div');
     exc.className = 'cartao';
     exc.innerHTML = `<h3>Excluir minha conta</h3>
-      <p style="font-size:14px">Apaga seu login, seus pedidos de acesso, os preços que você informou, a chave do conector gerada
-        em seu nome e a promoção do posto (se ele não tiver outro responsável aprovado). Não dá para desfazer.</p>
+      <p style="font-size:14px">Apaga seu login, seus pedidos de acesso e os preços que você informou. Se o posto não tiver outro
+        responsável aprovado, apaga também a chave do conector e a promoção do posto; se tiver, a chave do conector passa para ele.
+        Não dá para desfazer.</p>
       <button class="btn perigo" id="excluir">Excluir minha conta</button><p class="msg" role="status"></p>`;
     conteudo.appendChild(exc);
     exc.querySelector('#excluir').addEventListener('click', async () => {
