@@ -79,10 +79,14 @@ Fica no menu **Política → Conteúdo do app**. Respostas prontas:
 
 ### Segurança dos dados (Data safety)
 
-- **O app coleta ou compartilha dados?** **Sim** (o app envia o preço que o motorista informa e, na assinatura, o código da compra). A resposta antiga, "Não", não vale mais.
+- **O app coleta ou compartilha dados?** **Sim**. A resposta antiga, "Não", não vale mais.
 - **Os dados são criptografados em trânsito?** Sim.
-- A resposta item por item está em `pedido-de-producao.md`, seção "Formulários do Play Console".
-- O cadastro dos donos de posto é feito no site. O app da Play esconde o link "Área do posto" no rodapé, mas ainda dá para chegar nele por Privacidade → Excluir conta. Se o app passar a oferecer o cadastro, declare e-mail, nome e telefone e a URL https://robsonmj.github.io/combustivel-barato/excluir-conta.html.
+- **Três tipos, nenhum compartilhado, todos opcionais:**
+  1. Atividade no app > Outro conteúdo gerado pelo usuário (preço informado e chave da NFC-e): guardado; funcionalidade e prevenção de fraudes.
+  2. Informações financeiras > Histórico de compras (código da assinatura): efêmero; funcionalidade.
+  3. Localização > Localização aproximada (nome da cidade achada pelo GPS): efêmero; funcionalidade.
+- O detalhe (de onde vem cada um no código) está em `pedido-de-producao.md`, seção "Formulários do Play Console".
+- O cadastro dos donos de posto é feito só no site: o app da Play não mostra caminho para a "Área do posto" (nem no rodapé, nem em Excluir conta). Se o app passar a oferecer o cadastro, declare e-mail, nome e telefone e a URL https://robsonmj.github.io/combustivel-barato/excluir-conta.html.
 
 ## Passo 6: página da loja (Presença na loja → Página principal)
 
