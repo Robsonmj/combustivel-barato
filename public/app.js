@@ -2,16 +2,8 @@
 (function () {
   'use strict';
 
-  // Aberto pelo app da Google Play (TWA)? Lá não mostramos a "Área do posto", que exige login por e-mail:
-  // os donos de posto a usam pelo site, no navegador. Fica guardado na sessão para valer também ao navegar.
-  const APP_PLAY = (() => {
-    try {
-      if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('appPlay', '1');
-      return sessionStorage.getItem('appPlay') === '1';
-    } catch { return document.referrer.startsWith('android-app://'); }
-  })();
-
-  const { NOMES, esc, reais, numero, decimal, fmtKm, haQuanto, distanciaKm, pref } = Util;
+  // appPlay (util.js): dentro do app da Google Play o rodapé não leva à "Área do posto".
+  const { NOMES, esc, reais, numero, decimal, fmtKm, haQuanto, distanciaKm, pref, appPlay: APP_PLAY } = Util;
   const lerPreferencia = pref.ler;
   const salvarPreferencia = pref.salvar;
   const CURTO = { ...NOMES, gasolina_aditivada: 'Aditivada' };

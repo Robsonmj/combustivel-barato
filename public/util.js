@@ -54,5 +54,14 @@
     salvarJson(k, v) { pref.salvar(k, JSON.stringify(v)); },
   };
 
-  window.Util = { NOMES, esc, reais, numero, decimal, fmtKm, lerNumero, haQuanto, distanciaKm, pref };
+  // Aberto pelo app da Google Play (TWA)? Lá não mostramos caminho para a "Área do posto", que exige login por e-mail:
+  // os donos de posto a usam pelo site, no navegador. Fica guardado na sessão para valer também ao navegar.
+  const appPlay = (() => {
+    try {
+      if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('appPlay', '1');
+      return sessionStorage.getItem('appPlay') === '1';
+    } catch { return document.referrer.startsWith('android-app://'); }
+  })();
+
+  window.Util = { NOMES, esc, reais, numero, decimal, fmtKm, lerNumero, haQuanto, distanciaKm, pref, appPlay };
 })();

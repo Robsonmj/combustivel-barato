@@ -20,18 +20,27 @@
       <a href="privacidade.html">Política de privacidade</a> como pedir a exclusão deles.</p>
 
     <h3>Donos de posto</h3>
-    <ol>
-      <li>Abra a <a href="painel.html">Área do posto</a> e entre com seu e-mail.</li>
-      <li>No fim da página, toque em <strong>Excluir minha conta</strong> e confirme.</li>
-    </ol>
-    <p>Na hora são apagados: seu login (e-mail), seus pedidos de acesso (nome, telefone e CNPJ) e os preços que você informou.
-      Não guardamos cópia desses dados depois da exclusão.</p>
-    <p>Se preferir, peça a exclusão pelo e-mail <span class="contato-email">de contato</span>, informando o e-mail usado
-      no painel. Atendemos em até 15 dias.</p>
+    <!-- data-so-site: some dentro do app da Google Play, para o app não levar ao login do painel -->
+    <div data-so-site>
+      <ol>
+        <li>Abra a <a href="painel.html">Área do posto</a> e entre com seu e-mail.</li>
+        <li>No fim da página, toque em <strong>Excluir minha conta</strong> e confirme.</li>
+      </ol>
+    </div>
+    <p><span data-so-site>Se preferir, peça</span><span data-so-app hidden>Peça</span> a exclusão pelo e-mail
+      <span class="contato-email">de contato</span>, informando o e-mail usado no painel. Atendemos em até 15 dias.</p>
+    <p>São apagados: seu login (e-mail), seus pedidos de acesso (nome, telefone e CNPJ), os preços que você informou,
+      a chave do Conector AbasteceR gerada em seu nome (com o CNPJ do posto) e a promoção do posto, se ele não tiver outro
+      responsável aprovado. Não guardamos cópia desses dados depois da exclusão.</p>
   </main>
   <footer class="rodape-pagina"><a href="./">Voltar ao mapa</a> · <a href="privacidade.html">Privacidade</a></footer>
   <script src="ajustes.js"></script>
+  <script src="util.js"></script>
   <script>
+    if (window.Util?.appPlay) {
+      document.querySelectorAll('[data-so-site]').forEach((x) => { x.hidden = true; });
+      document.querySelectorAll('[data-so-app]').forEach((x) => { x.hidden = false; });
+    }
     const e = (window.AJUSTES || {}).emailContato;
     if (e) document.querySelectorAll('.contato-email').forEach((s) => { s.innerHTML = ''; const a = document.createElement('a'); a.href = 'mailto:' + e; a.textContent = e; s.appendChild(a); });
   </script>

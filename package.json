@@ -10,6 +10,6 @@
   "scripts": {
     "start": "node src/server.js",
     "coletar": "node src/coletar-agora.js",
-    "teste": "node --test test/regras.test.js"
+    "teste": "node --test test/regras.test.js test/conta.test.js"
   }
 }
